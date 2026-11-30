@@ -1,4 +1,4 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>حارس الفضاء</title>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>حارس الفضاء</title><meta name="description" content="حارس الفضاء — مشروع عربي في المتصفح (لعبة 3D)">
 <style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:none;user-select:none}html,body{margin:0;height:100%;background:#02030a;overflow:hidden;font-family:system-ui,Tahoma,sans-serif;color:#fff}
 canvas{position:fixed;inset:0;width:100%;height:100%}
 #hud{position:fixed;top:0;left:0;right:0;padding:10px 12px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;text-shadow:0 2px 4px #000;font-weight:700}
@@ -12,7 +12,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%}
 button.big{font:inherit;font-weight:800;font-size:22px;padding:14px 36px;border:0;border-radius:16px;background:#22d3ee;color:#04202a;margin-top:14px}button.big:disabled{opacity:.5}
 #ld{width:60%;height:8px;background:#fff2;border-radius:6px;overflow:hidden;margin-top:14px}#ld i{display:block;height:100%;width:0;background:#22d3ee}
 .cards{display:flex;flex-direction:column;gap:10px;width:100%;max-width:340px}.cards div{padding:14px;border-radius:14px;background:#1e293b;border:2px solid #22d3ee;font-size:17px;font-weight:700}
-</style></head><body>
+</style><link rel="manifest" href="./manifest.json"></head><body>
 <canvas id="c"></canvas>
 <div id="hud"><div id="hpw"><div id="hpb"><i></i></div><div id="hpt" style="font-size:13px">100</div><div id="sb"><i></i></div></div><div style="text-align:left"><div id="wv">الموجة 1</div><div id="sc">0 نقطة</div></div></div>
 <div id="vig"></div><div id="tut"></div><div id="pops"></div><div id="buffs"></div><div id="banner"></div><div id="pause">⏸</div><div id="mute">🔊</div><div id="bossb"><i></i></div><div class="stick" id="sl" style="left:26px"><i></i></div><div id="dash">اندفاع</div><div id="emp">قنبلة<br>EMP</div><div id="cmb"></div>
@@ -257,4 +257,24 @@ function frame(t){const rdt=(t-last)/1000;const dt=Math.min(.05,rdt);last=t;
  scene.background.setHex(S.flash>0?0x2a0808:SECT[(Math.max(1,S.wave)-1)%SECT.length]);{const hh=((Math.max(1,S.wave)-1)*.13)%1;nebs.forEach((m,i)=>{m.material.color.setHSL((hh+i*.17)%1,.7,.3)})}scene.fog.color.copy(scene.background);hud();renderer.render(scene,cam);requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 window.G={win(){S.wave=10;S.queue=null;for(const e of en){scene.remove(e.m)}en.length=0;S.score=800},lfV(){return window._lf||0},lvl(){levelUp()},b2rn(){const b=en.find(e=>e.ty=='boss2');return b?b.rn||0:-1},hpSum(){return Math.round(en.reduce((a,e)=>a+(e.dead?0:e.hp),0))},ebC(){return eb.length},fldV(){return window._fld||0},pstV(){return document.getElementById('pst').innerText},turN(){return en.filter(e=>e.ty=='tur'&&!e.dead).length},coins(n){localStorage.sg_coins=n;rdShop()},uV(){return [localStorage.sg_coins,localStorage.sg_u1,localStorage.sg_u2,S.mhp,S.dmg].join('|')},buy(k){document.getElementById('buy_'+k).click()},trV(){return trN},bxV(){return window._bx},tipV(){return window._tp},shV(){return S.shield+'|'+localStorage.sg_streak+'|'+localStorage.sg_gift},comboV(){return combo},hitE(t,d,m){for(const e of en)if(e.ty==t&&!e.dead){if(m)e.m.position.set(player.position.x+m,0,player.position.z-8);hurtE(e,d);return 1}return 0},barN(){return bars.length},bossSn(){const b=en.find(e=>e.ty=='boss');return b?b.sn||0:-1},enN(){return en.length},sgV(){return S.sg},hurt(v){S.hp=v},hpV(){return S.hp},orbN(){return eb.filter(b=>b.h).length},nebC(){return nebs.map(m=>m.material.color.getHexString()).join()},ebN(){return eb.length},sg(){S.sg=1;sgT=0},hpF(t,f){for(const e of en)if(e.ty==t&&!e.dead)e.hp=e.mhp*f},blInfo(){return bls.length},rs(){return runStat()},swarm(){swarm()},mines(){spawnMines()},mineN(){return mines.length},mineAt(){const m=mines[0];if(m)m.g.position.copy(player.position).add(new THREE.Vector3(0,0,-6))},killAll(){for(const e of en.slice())hurtE(e,9999)},laser(){S.lz=7},squad(){squad()},slam(){for(const e of en)if(e.ty=='boss'||e.ty=='mom'){e.slT=.01}},slamN(){return Object.keys(sl_).length},slow(){return slowT.toFixed(2)},hit(i,d){const l=en.filter(x=>!x.dead);hurtE(l[i],d);return window.__ch||0},chain(){S.chain=1},boss20(){S.wave=19;S.queue=0},drone(){S.dr=16},drInfo(){return S.dr.toFixed(1)+'|'+drs.map(d=>d.g.visible)},storm(){startStorm()},stInfo(){return JSON.stringify({w:msWarn,n:ms.length,p:ms[0]&&ms[0].m.position.toArray().map(v=>+v.toFixed(1))})},hl(){hlT=0},hpT(t,v){for(const e of en)if(e.ty==t&&!e.dead){e.hm=e.hp;e.hp=v;e.m.position.copy(player.position).add(new THREE.Vector3(4,0,-8));e.sp0=1}},enh(){return JSON.stringify(en.filter(x=>!x.dead).map(x=>[x.ty,+x.hp.toFixed(1),x.hm]))},hp(i,v){const e=en.filter(x=>!x.dead)[i];if(e){e.hm=e.hp;e.hp=v}},flare(){spawnFlare()},flInfo(){return fl?fl.t.toFixed(2):'none'},set(k,v){S[k]=v},die(){S.god=false;S.inv=0;S.dash=0;S.shield=0;hurtP(999)},ach(){return JSON.stringify({AU,ST})},bh(){spawnBH();bh.g.position.set(player.position.x+8,0,player.position.z-6)},bhInfo(){return bh?bh.g.position.distanceTo(player.position).toFixed(1):'none'},hpBoss(f){for(const e of en)if(e.ty=='mom')e.hp=e.mhp*f},spawn(t){addE(t)},daily(){dailyOn=true;$('daily').click();dailyOn=true;$('daily').className='on'},skin(i){skI=i;applySkin()},tut(){return $('tut').style.display+'|'+$('tut').textContent},cards(){return S.pierce+','+S.crit},pow(t){dropPow(player.position.clone().add(new THREE.Vector3(3,0,0)),t)},pause(p){setPause(p)},df(i){dfI=i;rd()},msl(){S.msl++;S.shield=5},ship(i){pickShip(i)},emp:doEmp,s:S,start,step(n,d=.05){for(let i=0;i<n;i++)update(d)},move(x,z){mx=x;mz=z},god(){S.god=true},jump(w){S.wave=w-1;S.queue=null;for(const e of en){scene.remove(e.m)}en.length=0;spawnWave()},pick(i=0){if(S.state=='up')choose(i)},info(){return JSON.stringify({st:S.state,w:S.wave,sc:S.score,k:S.kills,hp:S.hp,en:en.length,wp:S.w,cr:cry.length})}};
-</script></body></html>
+</script><!-- muse-fix: localStorage export/import -->
+<div style="margin:12px;text-align:center">
+ <button onclick="museExportLS()">تصدير البيانات</button>
+ <label style="cursor:pointer">استيراد <input type="file" accept=".json" style="display:none" onchange="museImportLS(this)"></label>
+</div>
+<script>
+function museExportLS(){var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);d[k]=localStorage.getItem(k);}var b=new Blob([JSON.stringify(d)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='backup.json';a.click();}
+function museImportLS(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);Object.keys(d).forEach(function(k){localStorage.setItem(k,d[k]);});location.reload();}catch(e){alert('ملف غير صالح');}};r.readAsText(f);}
+</script>
+<!-- muse-fix: زر تثبيت التطبيق (beforeinstallprompt + تعليمات يدوية عربية) -->
+<button id="pwa-install-btn" hidden>تثبيت التطبيق</button>
+<div id="pwa-install-help" hidden>
+  <p><strong>تثبيت يدوي:</strong></p>
+  <ul>
+    <li>أندرويد (Chrome): قائمة ⋮ ← «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li>
+    <li>آيفون (Safari): زر المشاركة ← «إضافة إلى الشاشة الرئيسية».</li>
+    <li>كمبيوتر (Chrome/Edge): أيقونة التثبيت في شريط العنوان ← «تثبيت».</li>
+  </ul>
+</div>
+<script src="./install.js" defer></script>
+</body></html>
