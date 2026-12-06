@@ -1,5 +1,5 @@
 // Service Worker — حزمة PWA محلية (مسودة، لم تُنشر ولم تُختبر في متصفح)
-// المشروع: space-guard-3d | الكاش مُصدَّر: space-guard-3d-pwa-v2-4ea5d2e8
+// المشروع: space-guard-3d | الكاش مُصدَّر: space-guard-3d-pwa-v3-4ea5d2e8
 // الدمج: انسخ ملفات pwa/ إلى جذر المستودع بجوار index.html ثم سجّل sw.js (انظر install.js)
 // إصلاح 2026-12-06: توليد أيقونات PNG حقيقية في icons/ (كانت مفقودة ففشل addAll ولم يُثبَّت الـSW) + إضافة icon.svg/install.js للـCORE
 const CACHE = 'space-guard-3d-pwa-v3-4ea5d2e8';
