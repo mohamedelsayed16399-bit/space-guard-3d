@@ -26,6 +26,7 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {clone as skClone} from 'three/addons/utils/SkeletonUtils.js';
 const $=i=>document.getElementById(i);
+// ⚠️ اعتماد خارجي غير مثبّت: النماذج بتتحمل من مستودع طرف ثالث على فرع @main (Papyszoo/CC0-Public-Domain-Models) — أي تغيير هناك ممكن يكسر اللعبة. التثبيت على commit SHA معيّن يحتاج قرار المالك (لا يمكن اختراع SHA). الـSW بيخزّن النماذج runtime بعد أول تحميل ناجح.
 const CDN='https://cdn.jsdelivr.net/gh/Papyszoo/CC0-Public-Domain-Models@main/packs/kenney-space-kit/models/';
 const SRC={me:'craft_speeder_a',e1:'craft_speeder_b',e2:'craft_speeder_d',boss:'craft_cargo_b',met:'meteor_detailed',met2:'meteor',cr:'rock_crystals',tur:'turret_double',rac:'craft_racer',rk1:'rock_large_a',rk2:'rock_large_b',dish:'satellite_dish_large',str:'structure_detailed',spd:'craft_speeder_c'};
 const M={};let loaded=0;const keys=Object.keys(SRC);
@@ -42,7 +43,7 @@ const nebs=[];for(let i=0;i<5;i++){const m=new THREE.Mesh(new THREE.CircleGeomet
 const ld=new GLTFLoader();
 function fit(g,len){const b=new THREE.Box3().setFromObject(g);const s=len/Math.max(b.max.x-b.min.x,b.max.z-b.min.z);g.scale.setScalar(s);const b2=new THREE.Box3().setFromObject(g);const c=b2.getCenter(new THREE.Vector3());g.position.set(-c.x,-c.y,-c.z)}
 function prop(k,len,tint){const g=skClone(M[k].scene);fit(g,len);if(tint)g.traverse(o=>{if(o.isMesh){o.material=o.material.clone();o.material.color.multiply(new THREE.Color(tint))}});const w=new THREE.Group(),i=new THREE.Group();i.add(g);w.add(i);w.inner=i;return w}
-Promise.all(keys.map(k=>new Promise((res,rej)=>ld.load(CDN+SRC[k]+'/'+SRC[k]+'.glb',g=>{M[k]=g;$('ld').firstChild.style.width=(++loaded/keys.length*100)+'%';res()},undefined,e=>rej(k))))).then(()=>{build();$('go').disabled=false;$('go').textContent='ابدأ المعركة'}).catch(k=>{$('go').textContent='فشل تحميل: '+k});
+Promise.allSettled(keys.map(k=>new Promise((res,rej)=>ld.load(CDN+SRC[k]+'/'+SRC[k]+'.glb',g=>{M[k]=g;$('ld').firstChild.style.width=(++loaded/keys.length*100)+'%';res()},undefined,e=>rej(k))))).then(rs=>{const bad=rs.map((r,i)=>r.status==='rejected'?keys[i]:null).filter(Boolean);if(bad.length){$('go').textContent='فشل تحميل: '+bad.join('، ');return}build();$('go').disabled=false;$('go').textContent='ابدأ المعركة'});
 let AC=null;let muted=localStorage.sg_mute=='1';function sfx(f,d,ty='square',v=.05,f2){if(muted)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type=ty;o.frequency.setValueAtTime(f,AC.currentTime);if(f2)o.frequency.exponentialRampToValueAtTime(f2,AC.currentTime+d);g.gain.setValueAtTime(v,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+d);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+d)}catch(e){}}
 function noise(d,v=.15){if(muted)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();const n=AC.sampleRate*d,b=AC.createBuffer(1,n,AC.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);const s=AC.createBufferSource();s.buffer=b;const g=AC.createGain();g.gain.value=v;s.connect(g);g.connect(AC.destination);s.start()}catch(e){}}
 let shake=0,combo=0,comboT=0,empCd=0;
