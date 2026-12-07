@@ -2,19 +2,21 @@
 // المشروع: space-guard-3d | الكاش مُصدَّر: space-guard-3d-pwa-v3-4ea5d2e8
 // الدمج: انسخ ملفات pwa/ إلى جذر المستودع بجوار index.html ثم سجّل sw.js (انظر install.js)
 // إصلاح 2026-12-06: توليد أيقونات PNG حقيقية في icons/ (كانت مفقودة ففشل addAll ولم يُثبَّت الـSW) + إضافة icon.svg/install.js للـCORE
-const CACHE = 'space-guard-3d-pwa-v5-4ea5d2e8';
+const CACHE = 'space-guard-3d-pwa-v6-4ea5d2e8';
+const PREFIX = 'space-guard-3d-';
+function isOwnCache(k) { return k.startsWith(PREFIX) && k !== CACHE && k !== CDN_CACHE && KEEP.indexOf(k) === -1; }
 const CDN_CACHE = 'space-guard-3d-cdn-v1';
 const KEEP = [CACHE, CDN_CACHE];
 const CDN_PREFIXES = ['https://cdn.jsdelivr.net/npm/three@0.160.0/', 'https://cdn.jsdelivr.net/gh/Papyszoo/CC0-Public-Domain-Models@main/'];
 function isCDN(url) { return CDN_PREFIXES.some(function (p) { return url.indexOf(p) === 0; }); }
 const CORE = ["./", "./index.html", "./offline.html", "./manifest.json", "./icon.svg", "./install.js", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png"];
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(CORE)));
 });
 self.addEventListener('activate', (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => KEEP.indexOf(k) === -1).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter(isOwnCache).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
