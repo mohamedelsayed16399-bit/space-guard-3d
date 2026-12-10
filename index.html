@@ -31,7 +31,7 @@ const LSM={getItem:k=>{try{return localStorage.getItem(k)}catch(e){return null}}
 const LS=new Proxy({},{get(t,k){if(k in LSM)return LSM[k];try{return localStorage[k]}catch(e){return undefined}},set(t,k,v){try{localStorage[k]=v}catch(e){}return true}});
 
 // ⚠️ اعتماد خارجي غير مثبّت: النماذج بتتحمل من مستودع طرف ثالث على فرع @main (Papyszoo/CC0-Public-Domain-Models) — أي تغيير هناك ممكن يكسر اللعبة. التثبيت على commit SHA معيّن يحتاج قرار المالك (لا يمكن اختراع SHA). الـSW بيخزّن النماذج runtime بعد أول تحميل ناجح.
-const CDN='https://cdn.jsdelivr.net/gh/Papyszoo/CC0-Public-Domain-Models@main/packs/kenney-space-kit/models/';
+const CDN='https://raw.githubusercontent.com/Papyszoo/CC0-Public-Domain-Models/main/packs/kenney-space-kit/models/';
 const SRC={me:'craft_speeder_a',e1:'craft_speeder_b',e2:'craft_speeder_d',boss:'craft_cargo_b',met:'meteor_detailed',met2:'meteor',cr:'rock_crystals',tur:'turret_double',rac:'craft_racer',rk1:'rock_large_a',rk2:'rock_large_b',dish:'satellite_dish_large',str:'structure_detailed',spd:'craft_speeder_c'};
 const M={};let loaded=0;const keys=Object.keys(SRC);
 const renderer=new THREE.WebGLRenderer({canvas:$('c'),antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.75));renderer.toneMapping=THREE.ACESFilmicToneMapping;
