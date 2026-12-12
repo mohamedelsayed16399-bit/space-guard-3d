@@ -2,7 +2,7 @@
 // المشروع: space-guard-3d | الكاش مُصدَّر: space-guard-3d-pwa-v3-4ea5d2e8
 // الدمج: انسخ ملفات pwa/ إلى جذر المستودع بجوار index.html ثم سجّل sw.js (انظر install.js)
 // إصلاح 2026-12-06: توليد أيقونات PNG حقيقية في icons/ (كانت مفقودة ففشل addAll ولم يُثبَّت الـSW) + إضافة icon.svg/install.js للـCORE
-const CACHE = 'space-guard-3d-pwa-v6-4ea5d2e8';
+const CACHE = 'space-guard-3d-pwa-v7-4ea5d2e8';
 const PREFIX = 'space-guard-3d-';
 function isOwnCache(k) { return k.startsWith(PREFIX) && k !== CACHE && k !== CDN_CACHE && KEEP.indexOf(k) === -1; }
 const CDN_CACHE = 'space-guard-3d-cdn-v1';
@@ -47,3 +47,7 @@ self.addEventListener('fetch', (e) => {
     }).catch(() => hit))
   );
 });
+
+
+/* update: activate the new SW immediately so fixes reach installed clients */
+self.addEventListener("install", function () { self.skipWaiting(); });
